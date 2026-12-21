@@ -90,12 +90,33 @@
 
 CIは変更したパスで起動します（`tools/**` ならツールのテスト、`docs/**` やルートREADMEなら文書検証など）。該当するCIがない変更は、結果が出ません。その場合は、実行したローカル確認をPR本文に書き、自己レビューだけでマージの可否を判断します。CIが成功した記録がないことを、PR本文に明記します。
 
+## 作業単位と5000行の予算
+
+1回の作業は、更新量（追加行＋削除行。生成物・vendor・バイナリ・ロックファイルは除く）がおよそ5000行に収まるように切ります。目安は4000～5000行、1スライスはおよそ1000行です。
+
+1. 候補をJSONに書き、`plan` で予算内の作業を選ぶ。終了コードは 0 が範囲内、1 が下限未満（候補を足す）、3 が単独で予算超過（分割する）。
+2. 作業の途中と完了前に `measure` で実際の更新量を測る。基準は `origin/main` と現在HEADの共通祖先なので、コミット済みのスライスも数えられる。終了コード 1 は予算超過。
+
+```text
+python .github/scripts/work_unit.py plan --input <候補JSON>
+python .github/scripts/work_unit.py measure --base origin/main
+```
+
+候補JSONの形式は次のとおりです。`budget` と `min` は省略できます（既定は5000と4000）。
+
+```json
+{"done": ["完了済みのid"], "candidates": [{"id": "a", "title": "...", "kind": "feature", "estimate": 1200, "priority": 1, "depends_on": []}]}
+```
+
+予算を超える作業は、単独で入る大きさに分割してから選び直します。
+
 ## 確認コマンド
 
 CIと同じ内容です。変更に関係するものを実行します。
 
 | 変更対象 | コマンド |
 | --- | --- |
+| 作業単位のスクリプト（`.github/scripts/work_unit.py`） | `python -m unittest discover -s .github/scripts -p "test_work_unit.py"` |
 | 文書（`docs/`、READMEなど） | `python3 .github/scripts/test_validate_documentation.py` と `python3 .github/scripts/validate_documentation.py .` |
 | Pythonツール（`tools/`） | `python -m compileall -q tools`、変更したツールの `tests/test_*.py` を `python <ファイル>` で実行 |
 | Goツール（`tools/`） | 変更した `go.mod` のあるフォルダーで `go test ./...` |
