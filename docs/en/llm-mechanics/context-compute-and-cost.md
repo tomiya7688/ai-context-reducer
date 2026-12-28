@@ -128,6 +128,16 @@ Calculate real prices using the applicable categories: ordinary input, cache rea
 
 For a practical example of why cache reuse does not justify keeping unrelated tasks in the same conversation, see [Assign AI roles and separate chats by task](../ai-usage/split-chats-by-task.md).
 
+## When reducing input does not improve cost or success
+
+Consider hypothetical unit prices of 1 for ordinary input and 0.1 for cache reads. If 9,000 of 10,000 tokens match the cache, input costs 1,900 units. Editing the middle of the history to reduce input to 5,000 tokens can instead cost 5,000 units if all tokens miss the cache. This reversal is possible with services requiring matching prefixes. [6] These are illustrative numbers, not measurements.
+
+The Complexity Trap (2025) compares omitting old tool outputs with AI summarization. Its SWE-agent experiments on SWE-bench Verified report cases where simple omission competes with summarization. However, Table 1 reports that with Gemini 2.5 Flash in thinking mode, the unmodified history achieved a 40.4% solve rate, versus 36.4% for masking and 31.4% for summarization. Lower cost does not imply higher success. [8]
+
+SWE-Pruner (2026) uses a small model to select code lines according to the task and reports 23–54% token reduction on the evaluated agent tasks. [9] Line-level selection is therefore another candidate to compare with file-level selection. If necessary lines such as type definitions or exception handling are missing, the original source must be consulted again.
+
+When comparing methods, record cache usage components, additional summarization or selection costs, retrieval counts, elapsed time, and test-verified success rates using the same tasks, model, and settings. Keeping originals outside the active context and retrieving them when needed is another option to compare. Do not treat reported research reductions as guarantees for your own tasks.
+
 ## Visible answer length is not sufficient either
 
 Some reasoning models generate reasoning tokens that are not directly displayed to the user. For example, OpenAI documents that these occupy context space and are billed as output. Which information is carried into another call depends on the model and settings. [7]
@@ -162,3 +172,6 @@ Checked October 18, 2026. Product-specific accounting is presented as an example
 - [5] OpenAI. [Pricing](https://developers.openai.com/api/docs/pricing) — input and output billing categories; the illustrative yen prices above are not copied from this schedule.
 - [6] OpenAI. [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) — reusing input computation and interpreting usage components.
 - [7] OpenAI. [Reasoning models](https://developers.openai.com/api/docs/guides/reasoning) — reasoning tokens and output usage.
+
+- [8] Lindenbauer et al. (2025). [The Complexity Trap](https://arxiv.org/abs/2508.21433) — comparing tool-output masking and summarization.
+- [9] Wang et al. (2026). [SWE-Pruner](https://arxiv.org/abs/2601.16746) — task-aware line-level code selection.
