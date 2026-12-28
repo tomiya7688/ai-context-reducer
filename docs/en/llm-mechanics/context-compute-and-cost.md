@@ -138,6 +138,14 @@ SWE-Pruner (2026) uses a small model to select code lines according to the task 
 
 When comparing methods, record cache usage components, additional summarization or selection costs, retrieval counts, elapsed time, and test-verified success rates using the same tasks, model, and settings. Keeping originals outside the active context and retrieving them when needed is another option to compare. Do not treat reported research reductions as guarantees for your own tasks.
 
+## Improve selection by examining failures
+
+ACON (2025) compares paired tasks where full context succeeds but compressed context fails, identifies lost information, and refines compression instructions. It reports a 26–54% reduction in peak tokens on AppWorld, OfficeBench, and Multi-objective QA. This is not a reduction rate for cumulative input or price. [10]
+
+In your own work, compare full input with selective input using the same code revision and tests. If only selective input fails, identify missing type definitions, callers, specifications, or failure logs and add them to future search criteria. If both fail, do not assume compression caused the failure. Validate changes on tasks separate from those used to refine the criteria to avoid overfitting. This is a practical proposal inspired by ACON, not a measured ObaPick result.
+
+SWE-Pruner Pro (2026) uses the code-reading model's internal representations to judge line relevance instead of calling a separate selection model. Across two open-weight backbones and four multi-turn benchmarks, it reports up to 39% savings in prompt and completion tokens. [11] This is evidence that a separate selection model is not always necessary. However, access to internal representations is required, so ordinary chat or external API access alone may not support the same mechanism.
+
 ## Visible answer length is not sufficient either
 
 Some reasoning models generate reasoning tokens that are not directly displayed to the user. For example, OpenAI documents that these occupy context space and are billed as output. Which information is carried into another call depends on the model and settings. [7]
@@ -158,7 +166,7 @@ Search and summarization also have costs. If shortening one input involves repea
 
 ## References
 
-Checked October 18, 2026. Product-specific accounting is presented as an example of that product. Consult current official specifications for actual prices, limits, and cache conditions.
+Product documentation checked October 18, 2026. Research [8]–[11] added December 29, 2026. Product-specific accounting is presented as an example of that product. Consult current official specifications for actual prices, limits, and cache conditions.
 
 ### Research papers
 
@@ -175,3 +183,6 @@ Checked October 18, 2026. Product-specific accounting is presented as an example
 
 - [8] Lindenbauer et al. (2025). [The Complexity Trap](https://arxiv.org/abs/2508.21433) — comparing tool-output masking and summarization.
 - [9] Wang et al. (2026). [SWE-Pruner](https://arxiv.org/abs/2601.16746) — task-aware line-level code selection.
+
+- [10] Kang et al. (2025). [ACON](https://arxiv.org/abs/2510.00615) — failure-driven refinement of compression instructions.
+- [11] Wang et al. (2026). [SWE-Pruner Pro](https://arxiv.org/abs/2607.18213) — line selection using model-internal representations.
