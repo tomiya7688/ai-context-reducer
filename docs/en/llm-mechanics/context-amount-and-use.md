@@ -81,6 +81,14 @@ Use indexes and summaries as **pointers to sources**, returning to originals for
 
 Additional summaries and retrievals can also cost more time and usage than they save. There is no need to split a task that already fits in a small, sufficient source set into many stages solely to shorten context.
 
+## When long input is preferable to retrieval
+
+Li et al. (2024) compare retrieval-augmented generation (RAG) with direct long-context input. With sufficient resources, long-context input achieved better average performance, while RAG retained a cost advantage. They also propose Self-Route, which switches between approaches based on model self-assessment. [7] Selecting fewer sources does not always improve quality.
+
+Found in the Middle (2024) calibrates positional attention bias and reports improvements of up to 15 percentage points over existing methods on evaluated RAG tasks. [8] This is a model-side intervention, not evidence that simply reordering documents achieves the same gain.
+
+In practice, expand progressively to a whole related module when retrieval does not supply sufficient evidence. For cross-cutting consistency checks, also compare reading a broader scope from the start. Do not stop solely because the AI believes it has read enough: check specifications, dependencies, and tests. This is a research-inspired proposal, not a measured ObaPick result.
+
 ## Separate information roles and expand from evidence
 
 | Information | Role in the task |
@@ -130,7 +138,7 @@ Read necessary long originals and exclude unnecessary short notes. Add missing e
 
 ## References
 
-Checked October 18, 2026. Distinguish the studies' models, tasks, and publication dates from current models and real work. This guide's repair examples and evaluation plan are not those studies' experimental results.
+Checked October 18, 2026. Studies [7][8] added December 29, 2026. Distinguish the studies' models, tasks, and publication dates from current models and real work. This guide's repair examples and evaluation plan are not those studies' experimental results.
 
 ### Research papers
 
@@ -138,6 +146,9 @@ Checked October 18, 2026. Distinguish the studies' models, tasks, and publicatio
 - [2] Freda Shi et al. (2023). [Large Language Models Can Be Easily Distracted by Irrelevant Context](https://arxiv.org/abs/2302.00093). ICML — GSM-IC arithmetic tasks with unnecessary information.
 - [3] Cheng-Ping Hsieh et al. (2024). [RULER: What's the Real Context Size of Your Long-Context Language Models?](https://arxiv.org/abs/2404.06654). COLM — long-context evaluation including retrieval, multi-hop tracing, and aggregation.
 - [5] Ashish Vaswani et al. (2017). [Attention Is All You Need](https://arxiv.org/abs/1706.03762). NeurIPS — combining information across positions through Attention.
+
+- [7] Zhuowan Li et al. (2024). [Retrieval Augmented Generation or Long-Context LLMs?](https://aclanthology.org/2024.emnlp-industry.66/) — RAG versus long-context input and Self-Route.
+- [8] Cheng-Yu Hsieh et al. (2024). [Found in the Middle](https://arxiv.org/abs/2406.16008) — positional attention bias calibration.
 
 ### Official documentation, technical reports, and practical guidance
 
